@@ -13,7 +13,7 @@ describe('POST /reset-password', () => {
 
     const response = await request(app)
       .post('/reset-password')
-      .send({ email: 'test@example.com' });
+      .send({ email: 'test@example.com---' });
 
     expect(response.status).toBe(200);
     expect(response.text).toBe('Password reset email sent: Email sent');
@@ -29,6 +29,6 @@ describe('POST /reset-password', () => {
       .send({ email: 'test@example.com' });
 
     expect(response.status).toBe(500);
-    expect(response.text).toBe('Error: Failed to send email');
+    expect(response.text).toBe('Error: Failed to send email ');
   });
 });
